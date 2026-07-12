@@ -2,6 +2,7 @@
 import { computed, onMounted } from 'vue'
 import NavBar from "./NavBar.vue"
 import Footer from './Footer.vue'
+import mptcBackupTeam from '../assets/mptc-backup-team.jpg'
 
 const stages = [
   { id: '01', name: 'QUALIFIERS', detail: 'Online CTF · 48h · top 64 advance', status: 'cleared' },
@@ -40,7 +41,9 @@ const history = [
     date: '27 June 2026',
     title: 'Qualifiers — Online CTF',
     location: 'Phnom Penh, Cambodia',
-    content: 'The Ministry of Post and Telecommunications (MPTC) organized Cyber Arena 2026 with participation from 157 teams (547 competitors) from government institutions, private sector, and educational organizations. After an intense 8-hour online competition, Team H1T successfully advanced through the qualifiers and secured a reserve position.'
+    content: 'The Ministry of Post and Telecommunications (MPTC) organized Cyber Arena 2026 with participation from 157 teams (547 competitors) from government institutions, private sector, and educational organizations. After an intense 8-hour online competition, Team H1T successfully advanced through the qualifiers and secured a reserve position.',
+    image: mptcBackupTeam
+
   }
 ]
 
@@ -154,7 +157,7 @@ onMounted(() => {
     </section>
 
     <!-- LADDER -->
-    <section id="ladder" class="reveal border-b border-white/10">
+    <section id="ladder" class="reveal border-b border-white/10 hidden">
       <div class="mx-auto max-w-6xl px-6 py-16 md:py-20">
         <p class="font-mono text-xs tracking-[0.3em] text-[#38BDF8]">QUALIFICATION LADDER</p>
         <h2 class="mt-3 max-w-2xl text-2xl font-semibold leading-snug md:text-3xl">
@@ -193,20 +196,30 @@ onMounted(() => {
       </div>
     </section>
 
-  
+    <!-- ROSTER (Simplified) -->
+    <section id="roster" class="reveal border-b border-white/10">
+      <div class="mx-auto max-w-6xl px-6 py-16 md:py-20">
+     
+
+        <a href="/team" class="mt-6 inline-flex items-center gap-2 font-mono text-xs tracking-widest text-[#38BDF8] hover:text-[#E4E9EF]">
+          VIEW FULL TEAM PROFILE →
+        </a>
+      </div>
+    </section>
 
     <!-- TEAM HISTORY -->
     <section id="history" class="reveal border-b border-white/10">
       <div class="mx-auto max-w-6xl px-6 py-16 md:py-20">
         <p class="font-mono text-xs tracking-[0.3em] text-[#FFB000]">TEAM HISTORY</p>
         <h2 class="mt-3 max-w-2xl text-2xl font-semibold leading-snug md:text-3xl">
-          From qualifiers to the national stage.
+          H1T's journey through the national CTF tournament, Cyber Areana 2026.
         </h2>
+        <p class="text-sm text-[#9AA4B0]">We will come back stronger in the next season.</p>
 
         <div class="mt-12 space-y-8">
-          <div v-for="(entry, i) in history" :key="i" class="border-l-2 border-[#38BDF8] pl-8 relative">
+         <div v-for="(entry, i) in history" :key="i" class="border-l-2 border-[#38BDF8] pl-8 relative">
             <div class="absolute -left-[5px] top-2 h-3 w-3 rounded-full border-2 border-[#38BDF8] bg-[#0A0E12]"></div>
-            
+
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
               <div>
                 <div class="font-mono text-sm text-[#FFB000]">{{ entry.date }}</div>
@@ -214,7 +227,14 @@ onMounted(() => {
               </div>
               <div class="font-mono text-xs text-[#6B7785]">{{ entry.location }}</div>
             </div>
-            
+
+            <img
+              v-if="entry.image"
+              :src="entry.image"
+              :alt="entry.title"
+              class="mt-4 w-full max-w-2xl rounded-md border border-white/10 object-cover"
+            />
+
             <p class="mt-4 text-[#9AA4B0] leading-relaxed">
               {{ entry.content }}
             </p>
