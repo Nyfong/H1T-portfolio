@@ -10,7 +10,7 @@ const menuOpen = ref(false)
 const links = [
   { key: 'home', label: 'HOME', href: '/' },
   { key: 'team', label: 'TEAM', href: '/team' },
-  { key: 'ladder', label: 'LADDER', href: '/#ladder' },
+  { key: 'contact', label: 'CONTACT', href: '/contact' },
 ]
 </script>
 
@@ -19,7 +19,7 @@ const links = [
     <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
       <a href="/" class="flex items-baseline gap-2 font-mono text-sm tracking-widest">
         <span class="text-arena-amber">&gt;_</span>
-        <span class="font-semibold">CYBER_ARENA</span>
+        <span class="font-semibold">H1T</span>
         <span class="text-arena-dim">/2026</span>
       </a>
 

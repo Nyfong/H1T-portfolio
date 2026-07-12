@@ -35,6 +35,15 @@ const log = [
   { time: '12:15:03', text: 'SCOREBOARD SYNCED — 108 TEAMS TRACKED', tone: 'dim' },
 ]
 
+const history = [
+  {
+    date: '27 June 2026',
+    title: 'Qualifiers — Online CTF',
+    location: 'Phnom Penh, Cambodia',
+    content: 'The Ministry of Post and Telecommunications (MPTC) organized Cyber Arena 2026 with participation from 157 teams (547 competitors) from government institutions, private sector, and educational organizations. After an intense 8-hour online competition, Team H1T successfully advanced through the qualifiers and secured a reserve position.'
+  }
+]
+
 onMounted(() => {
   if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return
   const observer = new IntersectionObserver(
@@ -112,14 +121,9 @@ onMounted(() => {
           <ul class="mt-2 space-y-1.5">
             <li v-for="entry in log" :key="entry.time" class="font-mono text-xs">
               <span class="text-[#6B7785]">{{ entry.time }}</span>
-              <span
-                class="ml-2"
-                :class="{
-                  'text-[#FF4B4B]': entry.tone === 'alert',
-                  'text-[#FFB000]': entry.tone === 'amber',
-                  'text-[#6B7785]': entry.tone === 'dim',
-                }"
-              >{{ entry.text }}</span>
+              <span class="ml-2" :class="{ 'text-[#FF4B4B]': entry.tone === 'alert', 'text-[#FFB000]': entry.tone === 'amber', 'text-[#6B7785]': entry.tone === 'dim' }">
+                {{ entry.text }}
+              </span>
             </li>
           </ul>
         </div>
@@ -137,16 +141,11 @@ onMounted(() => {
           Cyber Arena 2026 pits student and industry teams against a shared vulnerable
           infrastructure: web stacks, binaries, cloud misconfigurations, and forensic
           artifacts, scored in real time across four elimination stages. Team H1T
-          qualified through the open bracket and currently sits as a backup entry —
-          eligible for promotion the moment a seeded team drops a stage.
+          qualified through the open bracket and currently sits as a backup entry.
         </p>
 
         <div class="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-white/10 bg-white/10 md:grid-cols-4">
-          <div
-            v-for="s in stats"
-            :key="s.label"
-            class="group bg-[#12181F] p-6 transition hover:bg-[#151C24]"
-          >
+          <div v-for="s in stats" :key="s.label" class="group bg-[#12181F] p-6 transition hover:bg-[#151C24]">
             <div class="font-mono text-2xl font-semibold text-[#E4E9EF] transition group-hover:text-[#FFB000] md:text-3xl">{{ s.value }}</div>
             <div class="mt-1 text-xs tracking-wide text-[#6B7785]">{{ s.label }}</div>
           </div>
@@ -163,38 +162,22 @@ onMounted(() => {
         </h2>
 
         <div class="relative mt-10">
-          <!-- base rail -->
           <div class="absolute left-4 top-4 bottom-4 w-px bg-white/10"></div>
-          <!-- progress rail -->
-          <div
-            class="absolute left-4 top-4 w-px bg-gradient-to-b from-[#38BDF8] to-[#FFB000]"
-            :style="{ height: railProgress }"
-          ></div>
+          <div class="absolute left-4 top-4 w-px bg-gradient-to-b from-[#38BDF8] to-[#FFB000]" :style="{ height: railProgress }"></div>
 
           <div class="space-y-3">
-            <div
-              v-for="stage in stages"
-              :key="stage.id"
-              class="relative flex items-start gap-5 sm:items-center"
-            >
-              <span
-                class="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-[11px]"
-                :class="stage.status === 'locked'
-                  ? 'border-white/15 bg-[#0A0E12] text-[#6B7785]'
-                  : 'border-[#FFB000]/60 bg-[#0A0E12] text-[#FFB000]'"
-              >{{ stage.id }}</span>
+            <div v-for="stage in stages" :key="stage.id" class="relative flex items-start gap-5 sm:items-center">
+              <span class="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-[11px]"
+                :class="stage.status === 'locked' ? 'border-white/15 bg-[#0A0E12] text-[#6B7785]' : 'border-[#FFB000]/60 bg-[#0A0E12] text-[#FFB000]'">
+                {{ stage.id }}
+              </span>
 
-              <div
-                class="flex flex-1 flex-col gap-3 rounded-md border p-5 sm:flex-row sm:items-center sm:justify-between"
-                :class="stage.status === 'current'
-                  ? 'border-[#FFB000]/50 bg-[#FFB000]/[0.06]'
-                  : 'border-white/10 bg-[#12181F]'"
-              >
+              <div class="flex flex-1 flex-col gap-3 rounded-md border p-5 sm:flex-row sm:items-center sm:justify-between"
+                :class="stage.status === 'current' ? 'border-[#FFB000]/50 bg-[#FFB000]/[0.06]' : 'border-white/10 bg-[#12181F]'">
                 <div>
                   <div class="font-mono text-sm tracking-widest">{{ stage.name }}</div>
                   <div class="mt-1 text-xs text-[#6B7785]">{{ stage.detail }}</div>
                 </div>
-
                 <div class="flex items-center gap-2 font-mono text-xs tracking-widest">
                   <span v-if="stage.status === 'cleared'" class="text-[#38BDF8]">CLEARED</span>
                   <span v-else-if="stage.status === 'current'" class="flex items-center gap-2 text-[#FF4B4B]">
@@ -210,28 +193,37 @@ onMounted(() => {
       </div>
     </section>
 
-    <!-- ROSTER -->
-    <section id="roster" class="reveal border-b border-white/10">
+  
+
+    <!-- TEAM HISTORY -->
+    <section id="history" class="reveal border-b border-white/10">
       <div class="mx-auto max-w-6xl px-6 py-16 md:py-20">
-        <p class="font-mono text-xs tracking-[0.3em] text-[#FFB000]">TEAM H1T</p>
+        <p class="font-mono text-xs tracking-[0.3em] text-[#FFB000]">TEAM HISTORY</p>
         <h2 class="mt-3 max-w-2xl text-2xl font-semibold leading-snug md:text-3xl">
-          Six operators. One shared objective.
+          From qualifiers to the national stage.
         </h2>
 
-        <div class="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-md border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
-          <div
-            v-for="member in roster"
-            :key="member.callsign"
-            class="bg-[#12181F] p-6 transition hover:bg-[#151C24]"
-          >
-            <div class="font-mono text-base font-semibold text-[#E4E9EF]">{{ member.callsign }}</div>
-            <div class="mt-1 text-xs tracking-wide text-[#6B7785]">{{ member.role }}</div>
+        <div class="mt-12 space-y-8">
+          <div v-for="(entry, i) in history" :key="i" class="border-l-2 border-[#38BDF8] pl-8 relative">
+            <div class="absolute -left-[5px] top-2 h-3 w-3 rounded-full border-2 border-[#38BDF8] bg-[#0A0E12]"></div>
+            
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+              <div>
+                <div class="font-mono text-sm text-[#FFB000]">{{ entry.date }}</div>
+                <div class="text-xl font-semibold mt-1">{{ entry.title }}</div>
+              </div>
+              <div class="font-mono text-xs text-[#6B7785]">{{ entry.location }}</div>
+            </div>
+            
+            <p class="mt-4 text-[#9AA4B0] leading-relaxed">
+              {{ entry.content }}
+            </p>
           </div>
         </div>
 
-        <a href="/team" class="mt-6 inline-flex items-center gap-2 font-mono text-xs tracking-widest text-[#38BDF8] hover:text-[#E4E9EF]">
-          VIEW FULL TEAM PROFILE →
-        </a>
+        <p class="mt-10 text-xs text-[#6B7785] font-mono">
+          More competition logs will be added as the tournament progresses.
+        </p>
       </div>
     </section>
 
@@ -244,10 +236,7 @@ onMounted(() => {
             Track H1T's promotion in real time as the semifinal bracket plays out.
           </h3>
         </div>
-        <a
-          href="#"
-          class="shrink-0 rounded-sm border border-[#FFB000] bg-[#FFB000] px-6 py-3 font-mono text-xs font-semibold tracking-widest text-[#0A0E12] transition hover:bg-transparent hover:text-[#FFB000]"
-        >
+        <a href="#" class="shrink-0 rounded-sm border border-[#FFB000] bg-[#FFB000] px-6 py-3 font-mono text-xs font-semibold tracking-widest text-[#0A0E12] transition hover:bg-transparent hover:text-[#FFB000]">
           VIEW LIVE SCOREBOARD
         </a>
       </div>
@@ -257,6 +246,7 @@ onMounted(() => {
 
   </div>
 </template>
+
 
 <style scoped>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
