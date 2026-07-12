@@ -199,8 +199,6 @@ onMounted(() => {
     <!-- ROSTER (Simplified) -->
     <section id="roster" class="reveal border-b border-white/10">
       <div class="mx-auto max-w-6xl px-6 py-16 md:py-20">
-     
-
         <a href="/team" class="mt-6 inline-flex items-center gap-2 font-mono text-xs tracking-widest text-[#38BDF8] hover:text-[#E4E9EF]">
           VIEW FULL TEAM PROFILE →
         </a>
