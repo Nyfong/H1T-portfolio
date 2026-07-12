@@ -48,9 +48,9 @@ const roster = [
     image: 'https://i.pinimg.com/736x/d8/36/9f/d8369f38b0f6f0af3100b6708b2ea735.jpg' // Replace with real images later
   },
   {
-    callsign: 'X0&d',
+    callsign: 'Fx8$G',
     role: 'Binary Exploitation, Web Security',
-    image: 'https://imgcdn.stablediffusionweb.com/2025/9/7/52a36dff-af24-49dc-924d-28378628891f.jpg'
+    image: 'https://cdna.artstation.com/p/assets/images/images/052/004/156/large/yurii-ray-preview0.jpg?1658730247'
   },
   {
     callsign: 'N.Maryna',

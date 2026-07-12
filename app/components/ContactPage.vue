@@ -7,10 +7,7 @@ const form = ref({ name: '', email: '', message: '' })
 const status = ref('idle') // idle | sending | sent
 
 const channels = [
-  { label: 'EMAIL', value: 'team@h1t.gg', href: 'mailto:team@h1t.gg' },
-  { label: 'DISCORD', value: 'discord.gg/h1t-arena', href: 'https://discord.gg/h1t-arena' },
-  { label: 'X / TWITTER', value: '@h1t_ctf', href: 'https://x.com/h1t_ctf' },
-  { label: 'GITHUB', value: 'github.com/team-h1t', href: 'https://github.com/team-h1t' },
+  { label: 'GITHUB', value: 'github.com/team-h1t', href: 'https://github.com/NyFong' },
 ]
 
 function submit() {

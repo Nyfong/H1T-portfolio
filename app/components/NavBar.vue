@@ -1,11 +1,9 @@
 <script setup>
 import { ref } from 'vue'
-
-defineProps({
-  active: { type: String, default: 'home' }, // 'home' | 'team' | 'contact'
-})
+import { useRoute } from 'vue-router'
 
 const menuOpen = ref(false)
+const route = useRoute()
 
 const links = [
   { key: 'home', label: 'HOME', href: '/' },
@@ -28,16 +26,17 @@ const links = [
           v-for="link in links"
           :key="link.key"
           :href="link.href"
-          class="transition"
-          :class="active === link.key ? 'text-arena-amber' : 'text-arena-dim hover:text-arena-ink'"
+          :class="[
+            link.key === 'contact' ? 'rounded-sm border px-3 py-1.5 transition' : 'transition',
+            route.path === link.href
+              ? (link.key === 'contact'
+                  ? 'border-arena-amber bg-arena-amber/10 text-arena-amber'
+                  : 'text-arena-amber')
+              : (link.key === 'contact'
+                  ? 'border-arena-amber/40 text-arena-amber hover:bg-arena-amber/10'
+                  : 'text-arena-dim hover:text-arena-ink'),
+          ]"
         >{{ link.label }}</a>
-        <a
-          href="/contact"
-          class="rounded-sm border px-3 py-1.5 transition"
-          :class="active === 'contact'
-            ? 'border-arena-amber bg-arena-amber/10 text-arena-amber'
-            : 'border-arena-amber/40 text-arena-amber hover:bg-arena-amber/10'"
-        >CONTACT</a>
       </nav>
 
       <button class="text-arena-dim md:hidden" aria-label="Toggle menu" @click="menuOpen = !menuOpen">
@@ -53,9 +52,8 @@ const links = [
         :key="link.key"
         :href="link.href"
         class="py-2"
-        :class="active === link.key ? 'text-arena-amber' : 'text-arena-dim'"
+        :class="route.path === link.href ? 'text-arena-amber' : 'text-arena-dim'"
       >{{ link.label }}</a>
-      <a href="/contact" class="py-2" :class="active === 'contact' ? 'text-arena-amber' : 'text-arena-dim'">CONTACT</a>
     </nav>
   </header>
 </template>
